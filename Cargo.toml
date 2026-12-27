@@ -1,0 +1,18 @@
+[package]
+name = "benchlink"
+version = "0.6.0"
+edition = "2024"
+description = "Windows diagnostics and offline tuning for Bafang CAN e-bikes using a BESST adapter"
+license = "MIT"
+publish = false
+include = ["src/**/*.rs", "src/tuning/evidence.json", "Cargo.toml", "Cargo.lock", ".cargo/config.toml", "LICENSE", "README.md"]
+
+[dependencies]
+serde_json = "1"
+rfd = { version = "0.15", default-features = false }
+eframe = { version = "=0.33.3", default-features = false, features = ["default_fonts", "glow"] }
+hidapi = { version = "2.6", default-features = false, features = ["windows-native"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Devices_DeviceAndDriverInstallation", "Win32_System_Console", "Win32_Security_Cryptography"] }
+
+[profile.release]
+opt-level = 2

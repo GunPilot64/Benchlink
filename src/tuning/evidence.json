@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "reviewed": "2026-12-26",
+  "method": "Original summaries of public discussions and documentation. Quoted replies and cross-posts do not count as independent trials. Reports describe perceptions, not controlled effects. Model-specific results need a matching controller and firmware. Exclude voltage swaps, protection overrides and unverified presets.",
+  "sources": {
+    "manual": {
+      "title": "Bafang · BESST Pro instructions, pp. 26–30",
+      "url": "https://www.bafang-e.com/Uploaded/Labels/202310310944195311.pdf#page=29"
+    },
+    "spec": {
+      "title": "Bafang · MM G532.250.C specifications",
+      "url": "https://www.bafang-e.com/en/oem-area/components/component/motor/mm-g532250c"
+    },
+    "map": {
+      "title": "Community CAN protocol · Controller blocks and assist encoding",
+      "url": "https://github.com/speedysheep/ebike-protocols/blob/main/bafang/BAFANG_CAN_PROTOCOL.md"
+    },
+    "eff": {
+      "title": "Bosch · Factors affecting range",
+      "url": "https://help.bosch-ebike.com/help-center/articles/asf-00311?lang=en-CA"
+    },
+    "care": {
+      "title": "Bosch · Battery care and service life",
+      "url": "https://help.bosch-ebike.com/help-center/articles/ast-00046?lang=en-GB"
+    },
+    "pas": {
+      "title": "Electric Bike Review · Ultra bikes PAS, #10",
+      "url": "https://forums.electricbikereview.com/threads/ultra-bikes-pas.31734/"
+    },
+    "tg": {
+      "title": "Telegram · Электробайкер, Bafang displays and PAS",
+      "url": "https://t.me/s/electricbiker?before=40"
+    },
+    "reddit": {
+      "title": "Reddit r/ebikes · BBSHD and BBS02 rider discussion",
+      "url": "https://www.reddit.com/r/ebikes/comments/1ipaa0o/annual_psa_for_bbshd_bbs02_riders_change_your/"
+    },
+    "m24": {
+      "title": "EMTB Forums · M820, p. 24",
+      "url": "https://www.emtbforums.com/threads/bafang-m820.29230/page-24"
+    },
+    "m26": {
+      "title": "EMTB Forums · M820, p. 26",
+      "url": "https://www.emtbforums.com/threads/bafang-m820.29230/page-26"
+    },
+    "m27": {
+      "title": "EMTB Forums · M820, p. 27",
+      "url": "https://www.emtbforums.com/threads/bafang-m820.29230/page-27"
+    },
+    "f7": {
+      "title": "EMTB Forums · M820 firmware, p. 7",
+      "url": "https://www.emtbforums.com/threads/bafang-m820-firmware-thread.35372/page-7"
+    },
+    "f14": {
+      "title": "EMTB Forums · M820 firmware, p. 14",
+      "url": "https://www.emtbforums.com/threads/bafang-m820-firmware-thread.35372/page-14"
+    },
+    "cef": {
+      "title": "EMTB Forums · CEF50 builds, p. 119",
+      "url": "https://www.emtbforums.com/threads/szzs-specific-cef50-main-thread-initial-builds-and-troubleshooting-related-only.32042/page-119"
+    },
+    "lce": {
+      "title": "EMTB Forums · LCE930, p. 40",
+      "url": "https://www.emtbforums.com/threads/m820-bafang-lightcarbon-lce930-frame-lightweight.32185/page-40"
+    },
+    "speed": {
+      "title": "EMTB Forums · M820 speed limit",
+      "url": "https://www.emtbforums.com/threads/bafang-m820-speed-limit.39442/"
+    }
+  },
+  "topics": [
+    {
+      "title": "Climbing",
+      "terms": [
+        "climb",
+        "climbs",
+        "climbing",
+        "hill",
+        "hills",
+        "uphill",
+        "incline",
+        "steep",
+        "torque",
+        "bog",
+        "bogs",
+        "punch",
+        "cadence",
+        "power",
+        "weak",
+        "stronger",
+        "underpowered",
+        "traction",
+        "boost"
+      ],
+      "ask": "Is it weak from the first pedal stroke, at a particular cadence, or only after a sustained climb? Record gear, assist level, charge and grade.",
+      "items": [
+        {
+          "strength": "Manual",
+          "scope": "General",
+          "sources": [
+            "manual",
+            "map"
+          ],
+          "observation": "The level power control adjusts a current percentage. The CAN map stores separate pedal thresholds, profile currents and a controller current limit.",
+          "interpretation": "Check the selected level first. An increase can only help if that limit is binding. No percentage guarantees a proportional increase in wheel torque."
+        },
+        {
+          "strength": "Specification",
+          "scope": "M820",
+          "sources": [
+            "spec",
+            "map"
+          ],
+          "observation": "The MM G532.250.C uses cadence and torque sensing. Bafang lists 250 W rated and 80 Nm maximum possible torque. The profile torque fields are raw counts.",
+          "interpretation": "Do not interpret a raw threshold as Nm or treat a catalog maximum as a configurable target. A model code alone does not verify a hard current ceiling."
+        },
+        {
+          "strength": "Rider report",
+          "scope": "CRX30PC4313E102001.3",
+          "sources": [
+            "m27"
+          ],
+          "observation": "Post #809 describes smoother climbing in the lower modes after moving to this firmware from a road variant. Route and voltage configuration also differed.",
+          "interpretation": "This cannot isolate a tuning parameter. Do not reproduce the mixed voltage setup. Compare the same climb with one variable changed."
+        },
+        {
+          "strength": "Rider reports",
+          "scope": "M820",
+          "sources": [
+            "m24",
+            "m26"
+          ],
+          "observation": "One rider lost support at very high cadence. Another reported interruptions in Boost on sustained grades while a respondent mainly rode short climbs (#700 and #709).",
+          "interpretation": "Ask whether the loss tracks cadence, duration, charge or temperature. Investigate unexpected cutouts before requesting more power."
+        },
+        {
+          "strength": "Disputed",
+          "scope": "M820",
+          "sources": [
+            "f14",
+            "map"
+          ],
+          "observation": "Posts #392–395 disagree on how profile tables affect assistance. Reports include cadence-dependent flat spots and similar results from different firmware with matched settings.",
+          "interpretation": "Do not assign torque profiles to particular speeds, cadences or modes. Treat a lower Max Torque threshold as an unverified sensitivity hypothesis."
+        },
+        {
+          "strength": "General guidance",
+          "scope": "General",
+          "sources": [
+            "eff"
+          ],
+          "observation": "Bosch recommends a low gear on gradients and adjusting gearing to terrain.",
+          "interpretation": "Record cadence and gear alongside current percentage. A gearing comparison helps distinguish load from an assist ceiling."
+        }
+      ]
+    },
+    {
+      "title": "Top speed",
+      "terms": [
+        "top speed",
+        "speed",
+        "faster",
+        "kmh",
+        "km h",
+        "mph",
+        "cutoff",
+        "cut off",
+        "speed limit",
+        "limited",
+        "derestrict",
+        "cuts out",
+        "cuts off",
+        "kph"
+      ],
+      "ask": "Does assistance stop at a repeatable road speed in every level, or does speed plateau under load? Record units and compare measured speed with the display.",
+      "items": [
+        {
+          "strength": "Manual",
+          "scope": "General",
+          "sources": [
+            "manual",
+            "map"
+          ],
+          "observation": "BESST distinguishes the overall assisted speed in km/h from per-level speed percentages. The CAN layout stores them separately.",
+          "interpretation": "A level already at 100% has no upward headroom in that control. A lower level can approach the configured cutoff if supported. This does not increase available power."
+        },
+        {
+          "strength": "Specification",
+          "scope": "M820",
+          "sources": [
+            "spec",
+            "speed"
+          ],
+          "observation": "Bafang lists 25 km/h for the cited G532.250.C variant. One owner saw assistance end near 16 mph, close to 25 km/h (#1–2).",
+          "interpretation": "Confirm the actual bike variant, units, authorized configuration and local requirements. This listing does not establish a universal legal limit."
+        },
+        {
+          "strength": "Community map",
+          "scope": "CAN",
+          "sources": [
+            "map",
+            "manual"
+          ],
+          "observation": "Wheel size, rollout and assisted speed are separate settings. A speed percentage is distinct from current percentage.",
+          "interpretation": "Check real wheel rollout when indicated speeds disagree. Preserve accurate sensor calibration and protection limits."
+        },
+        {
+          "strength": "Other hardware",
+          "scope": "Comparison",
+          "sources": [
+            "reddit",
+            "map"
+          ],
+          "observation": "BBS02 and BBSHD riders discuss motor speed, cadence, gearing and the meaning of Speed %. These reports concern other drive systems.",
+          "interpretation": "Do not import a BBS speed table or interpret its percentages as verified M820 road speeds."
+        }
+      ]
+    },
+    {
+      "title": "Range",
+      "terms": [
+        "range",
+        "battery",
+        "drain",
+        "economy",
+        "efficient",
+        "efficiency",
+        "distance",
+        "wh km",
+        "wh mi",
+        "eco",
+        "mileage",
+        "consumption",
+        "last longer",
+        "charge",
+        "endurance"
+      ],
+      "ask": "Compare the same loop, elevation, temperature and rider effort. Record distance, modes used and energy consumed in Wh if available.",
+      "items": [
+        {
+          "strength": "Manual",
+          "scope": "General",
+          "sources": [
+            "manual",
+            "eff"
+          ],
+          "observation": "Lower current percentages can reduce demand in the modes used most. Gearing, weather, starts and total mass also affect consumption.",
+          "interpretation": "Compare Wh per km or mile on similar rides. Hold the speed setting steady to isolate the effect of a current change."
+        },
+        {
+          "strength": "Rider report",
+          "scope": "M820",
+          "sources": [
+            "m27"
+          ],
+          "observation": "A 48 V rider reported 89 km on mostly flat terrain with about 70% of riding in Eco (#791). Those percentages describe mode usage.",
+          "interpretation": "Never enter the reported mode usage as current settings. Distance alone is not a range prediction for another bike."
+        },
+        {
+          "strength": "Rider reports",
+          "scope": "M820",
+          "sources": [
+            "m27",
+            "f14"
+          ],
+          "observation": "Riders describe BMS and display percentages diverging after climbs and non-linear indicated charge on different firmware (#397).",
+          "interpretation": "Use consistent rest periods and the same meter. Avoid attributing a small gauge change to an improvement in efficiency."
+        },
+        {
+          "strength": "Rider report",
+          "scope": "M820",
+          "sources": [
+            "f14"
+          ],
+          "observation": "A 48 V custom firmware rider reported power fading near the end of a charge after two hilly rides (#404).",
+          "interpretation": "Check whether the issue happens only at low charge. Do not weaken undervoltage protection or assume a common threshold."
+        },
+        {
+          "strength": "Other hardware",
+          "scope": "Comparison",
+          "sources": [
+            "tg",
+            "eff"
+          ],
+          "observation": "A public BBS02 discussion describes trading finer assist steps for more button presses. The rider valued fewer changes at lower support.",
+          "interpretation": "More steps may help select comfortable support. This does not establish energy savings or transferable current values."
+        }
+      ]
+    },
+    {
+      "title": "Battery lifespan",
+      "terms": [
+        "battery life",
+        "lifespan",
+        "longevity",
+        "degradation",
+        "storage",
+        "ageing",
+        "aging",
+        "health",
+        "capacity",
+        "cycles",
+        "charging"
+      ],
+      "ask": "Do you want more distance on one charge or slower loss of capacity over months?",
+      "items": [
+        {
+          "strength": "General guidance",
+          "scope": "General",
+          "sources": [
+            "care",
+            "eff"
+          ],
+          "observation": "Heat, storage and cycling influence battery longevity. Cold can temporarily reduce available range.",
+          "interpretation": "Follow the pack maker’s storage and charging guidance. A short range comparison cannot establish a change in long-term capacity."
+        },
+        {
+          "strength": "Community map",
+          "scope": "CAN",
+          "sources": [
+            "map"
+          ],
+          "observation": "Configuration fields include nominal capacity, protection thresholds and low-charge current. They do not measure battery health.",
+          "interpretation": "Changing the declared capacity cannot add energy. Keep protection values intact and use actual capacity measurements for aging questions."
+        }
+      ]
+    },
+    {
+      "title": "Overrun",
+      "terms": [
+        "overrun",
+        "over run",
+        "doesn t stop",
+        "won t stop",
+        "cuts late",
+        "keeps spinning",
+        "keeps assisting",
+        "run on",
+        "runon",
+        "lingering",
+        "linger",
+        "lingers",
+        "stop delay",
+        "delay",
+        "decay",
+        "taper",
+        "keeps pushing",
+        "keeps going",
+        "pushes",
+        "stop pedaling",
+        "stop pedalling",
+        "after pedaling",
+        "after pedalling",
+        "coasting",
+        "coast",
+        "pedals stop",
+        "keeps running",
+        "shifting"
+      ],
+      "ask": "Is there a pause at full assistance after you stop pedaling, a gradual fade, or both? Which levels and terrain make it most noticeable?",
+      "items": [
+        {
+          "strength": "Community map",
+          "scope": "CAN",
+          "sources": [
+            "map"
+          ],
+          "observation": "Six stop-delay fields have 2 ms steps. Six current-decay fields have 5 ms steps. Assist current and speed each have nine slots.",
+          "interpretation": "Separate the wait before reduction from the taper. Change one timing family at a time. A 50% shorter field need not halve measured run-on."
+        },
+        {
+          "strength": "Rider reports",
+          "scope": "M820",
+          "sources": [
+            "cef"
+          ],
+          "observation": "In the CEF50 discussion (#3555–3560), one rider disliked continued drive. Others found some carry useful over obstacles or noticed it more in Tour than Eco.",
+          "interpretation": "Ask about control on technical trails as well as uninterrupted climbing. Perceived mode differences cannot establish a profile mapping."
+        },
+        {
+          "strength": "Rider report",
+          "scope": "M820",
+          "sources": [
+            "f7"
+          ],
+          "observation": "A rider comparing 36 V variants with the same acceleration selection described little run-on on 2.5 and more on 3.2 and 3.3 (#204).",
+          "interpretation": "Firmware-specific comparison only. Avoid copying timing values between versions or assuming identical sensitivity."
+        },
+        {
+          "strength": "Rider report",
+          "scope": "CRX30PC4313E102004.3",
+          "sources": [
+            "lce"
+          ],
+          "observation": "An LCE930 owner reported strong but uneven delivery and extended run-on on this firmware (#1198).",
+          "interpretation": "The suffix matters. An observation on 004.3 cannot establish behavior on 001.3."
+        },
+        {
+          "strength": "Community map",
+          "scope": "CAN",
+          "sources": [
+            "map"
+          ],
+          "observation": "The main response block also contains a separate current shedding time in tenths of a second.",
+          "interpretation": "Keep global response separate from profile decay and stop delay. Their interaction is unverified. Unexpected persistent drive warrants diagnosis before tuning."
+        }
+      ]
+    },
+    {
+      "title": "Assist levels",
+      "terms": [
+        "assist",
+        "assistance",
+        "levels",
+        "level",
+        "mode",
+        "modes",
+        "pas",
+        "spacing",
+        "steps",
+        "step",
+        "gap",
+        "jump",
+        "tour",
+        "eco",
+        "progression",
+        "balance",
+        "balanced",
+        "current"
+      ],
+      "ask": "Which two neighboring levels feel too close or too far apart? Compare their current and speed percentages at similar speed and cadence.",
+      "items": [
+        {
+          "strength": "Manual",
+          "scope": "General",
+          "sources": [
+            "manual"
+          ],
+          "observation": "The user interface follows the display’s level count. For interactive products the manual describes nondecreasing current and speed percentages.",
+          "interpretation": "Choose a comfortable low setting and keep a useful high setting. Compare adjacent gaps in the open draft. Example screenshots are not universal presets."
+        },
+        {
+          "strength": "Community map",
+          "scope": "CAN",
+          "sources": [
+            "map"
+          ],
+          "observation": "Five displayed levels correspond to positions 2, 4, 6, 8 and 9 in the nine-slot table. The mapping changes with display count.",
+          "interpretation": "Use the detected layout and selectable level numbers. Never infer a matching torque profile from the slot number."
+        },
+        {
+          "strength": "Other hardware",
+          "scope": "Comparison",
+          "sources": [
+            "pas"
+          ],
+          "observation": "An Ultra rider compared equal percentage-point steps and proportional steps and reported different feel (#10). Starting values also differed.",
+          "interpretation": "Compare both point gaps and relative changes. From 20% to 30% is 10 points and a 50% relative increase. This is arithmetic, not a torque prediction."
+        },
+        {
+          "strength": "Other hardware",
+          "scope": "Comparison",
+          "sources": [
+            "tg"
+          ],
+          "observation": "A BBS02 rider favored five levels for convenience but noticed larger steps with greater available current.",
+          "interpretation": "Use the spacing idea only. Ask which transitions need finer control on the installed display. Do not copy a BBS02 configuration."
+        }
+      ]
+    },
+    {
+      "title": "Starts and response",
+      "terms": [
+        "start",
+        "starts",
+        "starting",
+        "launch",
+        "response",
+        "ramp",
+        "surge",
+        "surges",
+        "jerk",
+        "jerky",
+        "smooth",
+        "smoother",
+        "abrupt",
+        "engagement",
+        "kick",
+        "aggressive",
+        "acceleration",
+        "lag",
+        "lurch",
+        "snappy",
+        "pedal stroke"
+      ],
+      "ask": "Is there a long wait before the first push, a sudden initial kick, or a fast surge after engagement?",
+      "items": [
+        {
+          "strength": "Manual",
+          "scope": "General",
+          "sources": [
+            "manual"
+          ],
+          "observation": "Startup angle relates to crank travel before support begins. Acceleration describes how quickly support builds. Product limits vary.",
+          "interpretation": "Distinguish late engagement from a harsh rise. A faster acceleration slider and a longer ramp duration have opposite meanings."
+        },
+        {
+          "strength": "Community map",
+          "scope": "CAN",
+          "sources": [
+            "map"
+          ],
+          "observation": "Starting current is a percentage. Loading and shedding times use 0.1 s increments. Start pulses belong to the torque block.",
+          "interpretation": "For a hard initial push consider starting current separately from the time to build support. Pulse count is not a verified conversion to degrees."
+        },
+        {
+          "strength": "Rider report",
+          "scope": "M820",
+          "sources": [
+            "f14"
+          ],
+          "observation": "A rider favored smoother initial support on a custom firmware revision (#411). Another reported uneven support when reapplying pressure on a steep climb (#394).",
+          "interpretation": "Ask whether the issue occurs from rest or when pedaling resumes. A launch adjustment may not address mid-climb response."
+        }
+      ]
+    }
+  ]
+}

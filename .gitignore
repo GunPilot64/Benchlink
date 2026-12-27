@@ -1,0 +1,30 @@
+# Build products, installers and local firmware
+/target/
+*.exe
+*.msi
+*.bin
+*.hex
+*.zip
+
+# Vendor distribution and local investigation notes
+/Extracted/
+/BESST-analysis.md
+
+# Personal bike profiles, backups and captures. Keep the curated library.
+*.json
+!/src/tuning/evidence.json
+*.jsonl
+*.log
+*.pcap
+*.pcapng
+
+# Machine-specific settings and credentials
+/.codex/
+/.cargo/*
+!/.cargo/config.toml
+/.idea/
+/.vscode/
+.env
+.env.*
+Thumbs.db
+Desktop.ini
