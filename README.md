@@ -4,6 +4,10 @@ Benchlink is a Windows desktop application for inspecting and tuning Bafang CAN 
 
 **Version 0.6.0 · Early beta** — Hardware testing has focused on one M820 system. Check the hardware and firmware identifiers before relying on a setting.
 
+![Benchlink main screen showing the BESST adapter, bike power controls, Vibe tuning and three detected CAN components](docs/images/benchlink-main.png)
+
+*Example M820 session with demo serial numbers.*
+
 ## First use
 
 1. Launch `benchlink.exe`. The diagnostics window scans for an adapter and connected components.
