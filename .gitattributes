@@ -1,4 +1,5 @@
 * text=auto
+*.exe binary
 *.rs text eol=lf
 *.toml text eol=lf
 *.json text eol=lf

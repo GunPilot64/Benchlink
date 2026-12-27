@@ -1,6 +1,7 @@
 # Build products, installers and local firmware
 /target/
 *.exe
+!/Benchlink.exe
 *.msi
 *.bin
 *.hex
